@@ -1,0 +1,1 @@
+To get started view the contents pane.
