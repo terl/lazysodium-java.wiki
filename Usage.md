@@ -2,6 +2,37 @@ We are firm believers that cryptography should not be hard to use. As a matter o
 
 Before we begin, please ensure you have added Lazysodium as a dependency in your project. This is outlined in the [readme](https://github.com/terl/lazysodium-java#get-started).
 
+## Here's why Lazysodium is so great
+
+We just wanted to entice you with a few snippets of code, to show you the ease of Lazysodium 😄
+
+You can, if you really wanted to, use the native libsodium library functions...
+
+```java
+byte[] subkey = subkey[32];
+int subkeyLen = subkey.length;
+long subkeyId = 1L;
+byte[] context = "Examples".getBytes(StandardCharsets.UTF_8);
+byte[] masterKey = MASTER_KEY.getBytes(StandardCharsets.UTF_8);
+int result = lazySodium.cryptoKdfDeriveFromKey(subkey, subkeyLen, subkeyId, context, masterKey);
+
+// Now check the result
+if (res == 0) {
+    // Hey it passed! Let's store it in a database.
+    String subkeyString = new String(subkey, StandardCharsets.UTF_8);
+}
+```
+
+**OR** you can use Lazysodium's lazy functions and **save yourself a lot of pain**!
+ 
+```java
+
+long subKeyId = 1L;
+String context = "Examples";
+String masterKey = "a_master_key";
+String subkey = lazySodium.cryptoKdfDeriveFromKey(subKeyId, context, masterKey);
+```
+
 ## Using Lazysodium
 
 ### 1. Initialise Sodium
@@ -47,6 +78,42 @@ We shall leave you to find out how best to detect the platform as it may vary de
 ### 2. Initialise Lazysodium
 After initialising a `sodium` object you should now pass that `sodium` object to a `LazySodium` instance. 
 
+```java
+// Optionally add a default charset.
+LazySodium lazySodium = new LazySodium(sodium, StandardCharsets.UTF_8);
+```
+
+### 3. Native or Lazy
+Now that you have a `lazySodium` object, you can start using Libsodium lazily or natively. The way we've developed Lazysodium is that you can cast the `lazySodium` object to the interfaces that you need at that time. It makes it much easier for you to code as modern text editors and IDEs can auto-suggest the code that you are interested in. Here's an example of said casting to accomplish password hashing.
+
+```java
+LazySodium lazySodium = new LazySodium(sodium);
+
+// Now you can cast and use the enhanced native 
+// libsodium functions
+PwHash.Native pwHash = (PwHash.Native) lazySodium;
+boolean success = pwHash.cryptoPwHashStr(
+    outputHash,
+    PASSWORD_BYTES,
+    PASSWORD_BYTES_LEN,
+    PwHash.PWHASH_ARGON2ID_OPSLIMIT_MIN,
+    PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
+);
+
+// ... or you can use the lazy libsodium functions.
+// For example this is equivalent to the above.
+PwHash.Lazy pwHashLazy = (PwHash.Lazy) lazySodium;
+String hash = pwHashLazy.cryptoPwHashStr(
+    PASSWORD_STR, 
+    PwHash.PWHASH_ARGON2ID_OPSLIMIT_MIN,
+    PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
+);
+```
+
+### 4. Afterword
+All the various interfaces you can cast to are located in the [`interfaces`](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazycode/lazysodium/interfaces) package. All the constants are also located in those interface.
+
+If you would like to contribute some code but you're not sure how, please view the [[contributor's guide|Contributor's-guide]].
 
 ## Using native libsodium
 In one of the first steps above, you created a `sodium` object. You can actually use that object to call raw native C libsodium functions.
