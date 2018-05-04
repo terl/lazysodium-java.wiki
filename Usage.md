@@ -58,13 +58,13 @@ The above code loads the *native* C libsodium library from Lazysodium's `resourc
 String path;
 
 if (isWindows) {
-    path = "C:/libsodium/sodium";
+    path = "C:/libsodium/libsodium.dll";
 } else if (isMacOs) {
-    path = "/usr/local/lib/sodium";
+    path = "/usr/local/lib/libsodium.dylib";
     // If using Homebrew
-    path = "/usr/local/Cellar/libsodium/1.0.16/lib/sodium";
+    path = "/usr/local/Cellar/libsodium/1.0.16/lib/libsodium.dylib";
 } else if (isLinux) {
-    path = "/usr/local/lib/sodium";
+    path = "/usr/local/lib/libsodium.so";
 } else { 
   ...
 }
@@ -72,7 +72,9 @@ if (isWindows) {
 Sodium sodium = new Sodium(path);
 ```
 
-We shall leave you to find out how best to detect the platform as it may vary depending on your use-case. Please note that Java automagically prefixes "lib" to whatever library you're trying to load. Let's say you're trying to load `libsodium.so` in `/usr/local/lib/` then you must write `/usr/local/lib/sodium` and not `/usr/local/lib/libsodium`.
+We shall leave you to find out how best to detect the platform as it may vary depending on your use-case.
+
+Please note that if you're loading from the `resources` folder Java automagically prefixes "lib" to whatever library you're trying to load. Let's say you're trying to load `libsodium.so` which is in your `resources` folder, then you must write `sodium` and not `libsodium`. If you're providing a direct path, then you must include the "lib" prefix and extension. (Strange, huh?)
 
 
 ### 2. Initialise Lazysodium
