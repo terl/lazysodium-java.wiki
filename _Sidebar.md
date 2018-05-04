@@ -1,4 +1,4 @@
 * [[Home|home]]
 * [[Usage|usage]]
-* [[Contributor's Guide|contributors-guide]]
+* [[Contributor's Guide|Contributor's-Guide]]
 * [[FAQ|faq]]
