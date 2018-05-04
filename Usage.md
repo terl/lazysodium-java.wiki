@@ -1,0 +1,1 @@
+This page will outline how to use Lazysodium.
