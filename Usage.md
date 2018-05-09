@@ -1,46 +1,19 @@
-We are firm believers that cryptography should not be hard to use. As a matter of fact, we believe any tool/software/library/program should be simple and effortless. Lazysodium is a Java Libsodium library that makes it easy for developers to get started with solid and secure cryptography in Java.
+We are firm believers that cryptography should not be hard to use. As a matter of fact, we believe any tool/software/library/program should be simple and effortless. Lazysodium is a Java and Android Libsodium library that makes it easy for developers to get started with solid and secure cryptography.
 
 Before we begin, please ensure you have added Lazysodium as a dependency in your project. This is outlined in the [readme](https://github.com/terl/lazysodium-java#get-started).
 
-## Here's why Lazysodium is so great
-
-We just wanted to entice you with a few snippets of code, to show you the ease of Lazysodium 😄
-
-You can, if you really wanted to, use the native libsodium library functions...
-
-```java
-byte[] subkey = subkey[32];
-int subkeyLen = subkey.length;
-long subkeyId = 1L;
-byte[] context = "Examples".getBytes(StandardCharsets.UTF_8);
-byte[] masterKey = MASTER_KEY.getBytes(StandardCharsets.UTF_8);
-int result = lazySodium.cryptoKdfDeriveFromKey(subkey, subkeyLen, subkeyId, context, masterKey);
-
-// Now check the result
-if (res == 0) {
-    // Hey it passed! Let's store it in a database.
-    String subkeyString = new String(subkey, StandardCharsets.UTF_8);
-}
-```
-
-**OR** you can use Lazysodium's lazy functions and **save yourself a lot of pain**!
- 
-```java
-
-long subKeyId = 1L;
-String context = "Examples";
-String masterKey = "a_master_key";
-String subkey = lazySodium.cryptoKdfDeriveFromKey(subKeyId, context, masterKey);
-```
-
-## Using Lazysodium
+## Usage
 
 ### 1. Initialise Sodium
-The first step is to create a `sodium` object. The `sodium` object should only be initialised once as it loads the native libsodium library.
+The first step is to create a `sodium` object. The `sodium` object should only be initialised once as it loads the native Libsodium library.
 
 ```java
 // Place near the start of the program's execution.
-Sodium sodium = new Sodium();
+// Use the following if in a Java program
+Sodium sodium = Sodium.loadJava();
+
+// Use the following if in a Android program
+Sodium sodium = Sodium.loadAndroid();
 
 // Technically, you can start accessing sodium straight away.
 // But the whole point of Lazysodium is to make libsodium
@@ -48,7 +21,7 @@ Sodium sodium = new Sodium();
 sodium.crypto_pwhash( /// );
 ```
 
-The above code loads the *native* C libsodium library from Lazysodium's `resources` folder. This may not be ideal as you may not trust us to compile and build this C library correctly. Therefore, the `sodium` object also takes a path to a native libsodium library.
+The above code loads the *native* C Libsodium library from Lazysodium's `resources` folder. This may not be ideal as you may not trust us to compile and build this C library correctly. Therefore, the `sodium` object also takes a path to a native Libsodium library.
 
 ```java
 // This code is just to demonstrate using your own native C libsodium
@@ -69,7 +42,11 @@ if (isWindows) {
   ...
 }
 
-Sodium sodium = new Sodium(path);
+// For Java
+Sodium sodium = Sodium.loadJava(path);
+
+// For Android
+Sodium sodium = Sodium.loadAndroid(path);
 ```
 
 We shall leave you to find out how best to detect the platform as it may vary depending on your use-case.
@@ -92,7 +69,7 @@ Now that you have a `lazySodium` object, you can start using Libsodium lazily or
 LazySodium lazySodium = new LazySodium(sodium);
 
 // Now you can cast and use the enhanced native 
-// libsodium functions
+// Libsodium functions
 PwHash.Native pwHash = (PwHash.Native) lazySodium;
 boolean success = pwHash.cryptoPwHashStr(
     outputHash,
@@ -102,7 +79,7 @@ boolean success = pwHash.cryptoPwHashStr(
     PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
 );
 
-// ... or you can use the lazy libsodium functions.
+// ... or you can use the lazy Libsodium functions.
 // For example this is equivalent to the above.
 PwHash.Lazy pwHashLazy = (PwHash.Lazy) lazySodium;
 String hash = pwHashLazy.cryptoPwHashStr(
@@ -117,11 +94,14 @@ All the various interfaces you can cast to are located in the [`interfaces`](htt
 
 If you would like to contribute some code but you're not sure how, please view the [[contributor's guide|Contributor's-guide]].
 
-## Using native libsodium
-In one of the first steps above, you created a `sodium` object. You can actually use that object to call raw native C libsodium functions.
+## Using native Libsodium
+In one of the first steps above, you created a `sodium` object. You can actually use that object to call raw native C Libsodium functions.
 
 ```java
-Sodium sodium = new Sodium();
+Sodium sodium = Sodium.loadJava();
+
+// Or android...
+// Sodium sodium = Sodium.loadAndroid();
 
 int res = sodium.crypto_pwhash(outputHash,
                 outputHashLen,
