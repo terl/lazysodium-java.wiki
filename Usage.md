@@ -15,47 +15,21 @@ Sodium sodium = Sodium.loadJava();
 // Use the following if in a Android program
 Sodium sodium = Sodium.loadAndroid();
 
-// Technically, you can start accessing sodium straight away.
-// But the whole point of Lazysodium is to make libsodium
-// easier to use, so keep reading below.
-sodium.crypto_pwhash( /// );
+// Or you can supply a path. The exact semantics
+// are outlined in Sodium.java
+Sodium sodium = Sodium.loadJava("/absolute/path/to/libsodium");
+Sodium sodium = Sodium.loadAndroid("/absolute/path/to/directory/of/android/ABIS");
 ```
 
-The above code loads the *native* C Libsodium library from Lazysodium's `resources` folder. This may not be ideal as you may not trust us to compile and build this C library correctly. Therefore, the `sodium` object also takes a path to a native Libsodium library.
+The above code loads the *native* C Libsodium library from Lazysodium's `resources` folder. The above code also demonstrates that you can also provide a path to your own Libsodium file. This can be more preferable if you are running on a operating system or platform which may not be mainstream and so have compiled Libsodium yourself.
 
-```java
-// This code is just to demonstrate using your own native C libsodium
-// library. It's optional as we bundle the C libsodium library
-// so you don't have to. 
+For Linux, the native Libsodium library will be contained in a `libsodium.so` file. For Mac, it's called `libsodium.dylib`. For Windows, it's called `libsodium.dll`. For Android, it's `libsodium.so`, but it's NOT the same as the Linux `libsodium.so`, it's compiled differently.
 
-String path;
-
-if (isWindows) {
-    path = "C:/libsodium/libsodium.dll";
-} else if (isMacOs) {
-    path = "/usr/local/lib/libsodium.dylib";
-    // If using Homebrew
-    path = "/usr/local/Cellar/libsodium/1.0.16/lib/libsodium.dylib";
-} else if (isLinux) {
-    path = "/usr/local/lib/libsodium.so";
-} else { 
-  ...
-}
-
-// For Java
-Sodium sodium = Sodium.loadJava(path);
-
-// For Android
-Sodium sodium = Sodium.loadAndroid(path);
-```
-
-We shall leave you to find out how best to detect the platform as it may vary depending on your use-case.
-
-Please note that if you're loading from the `resources` folder Java automagically prefixes "lib" to whatever library you're trying to load. Let's say you're trying to load `libsodium.so` which is in your `resources` folder, then you must write `sodium` and not `libsodium`. If you're providing a direct path, then you must include the "lib" prefix and extension. (Strange, huh?)
+We shall leave you to find out how best to detect your platform as it may vary depending on your use case.
 
 
 ### 2. Initialise Lazysodium
-After initialising a `sodium` object you should now pass that `sodium` object to a `LazySodium` instance. 
+After initialising a `sodium` object you should now pass that `sodium` object to a `LazySodium` instance.
 
 ```java
 // Optionally add a default charset.
@@ -63,7 +37,7 @@ LazySodium lazySodium = new LazySodium(sodium, StandardCharsets.UTF_8);
 ```
 
 ### 3. Native or Lazy
-Now that you have a `lazySodium` object, you can start using Libsodium lazily or natively. The way we've developed Lazysodium is that you can cast the `lazySodium` object to the interfaces that you need at that time. It makes it much easier for you to code as modern text editors and IDEs can auto-suggest the code that you are interested in. Here's an example of said casting to accomplish password hashing.
+Now that you have a `lazySodium` object, you can start using Libsodium lazily or natively. The way we've developed Lazysodium is that you can cast the `lazySodium` object to the interfaces that you need at that time. It makes it much easier for you to code. Modern text editors and IDEs can auto-suggest the code that you are interested in. Here's an example of said casting to accomplish password hashing.
 
 ```java
 LazySodium lazySodium = new LazySodium(sodium);
@@ -79,8 +53,8 @@ boolean success = pwHash.cryptoPwHashStr(
     PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
 );
 
-// ... or you can use the lazy Libsodium functions.
-// For example this is equivalent to the above.
+// ... or you can use the super-powered lazy functions.
+// For example, this is equivalent to the above.
 PwHash.Lazy pwHashLazy = (PwHash.Lazy) lazySodium;
 String hash = pwHashLazy.cryptoPwHashStr(
     PASSWORD_STR, 
@@ -89,12 +63,7 @@ String hash = pwHashLazy.cryptoPwHashStr(
 );
 ```
 
-### 4. Afterword
-All the various interfaces you can cast to are located in the [`interfaces`](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazycode/lazysodium/interfaces) package. All the constants are also located in those interface.
-
-If you would like to contribute some code but you're not sure how, please view the [[contributor's guide|Contributor's-guide]].
-
-## Using native Libsodium
+### Step 4: Raw functions (Optional)
 In one of the first steps above, you created a `sodium` object. You can actually use that object to call raw native C Libsodium functions.
 
 ```java
@@ -103,6 +72,7 @@ Sodium sodium = Sodium.loadJava();
 // Or android...
 // Sodium sodium = Sodium.loadAndroid();
 
+// Use a raw password hash
 int res = sodium.crypto_pwhash(outputHash,
                 outputHashLen,
                 password,
@@ -118,7 +88,16 @@ if (res == 0) {
 
 ```
 
+It's just another way Lazysodium provides you to do different things with potentially the same outcomes 😄 
+
 To view all the functions, please view the [`Sodium`](https://github.com/terl/lazysodium-java/blob/master/src/main/java/com/goterl/lazycode/lazysodium/Sodium.java) class.
+
+### 5. Afterword
+All the various interfaces you can cast to are located in the [`interfaces`](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazycode/lazysodium/interfaces) package. All the constants are also located in those interface.
+
+If you would like to contribute some code but you're not sure how, please view the [[contributor's guide|Contributor's-guide]].
+
+
 
 
 ## Extra code samples
