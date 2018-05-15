@@ -2,7 +2,45 @@ We are firm believers that cryptography should not be hard to use. As a matter o
 
 Before we begin, please ensure you have added Lazysodium as a dependency in your project. This is outlined in the [readme](https://github.com/terl/lazysodium-java#get-started).
 
-## Usage
+## Read the docs
+**Remember, read the [Libsodium documentation](https://download.libsodium.org/doc/) to find out what each function outlined below does!** Before reading this documentation read up on the Libsodium documentation first. At the very least, read up on the functions and operations you are interested in.
+
+### Have you read the docs yet?
+
+The Libsodium documentation is the basis for everything here. Without reading that documentation and understanding the names and semantics of it, **you will be lost**.
+
+### Nomenclature
+To understand how Lazysodium's naming works, here's a piece of code. Don't worry if you don't understand it, in the next section, we will break down each step, piece by piece.
+
+```java
+// This is the native C function for generating a key.
+crypto_secretbox_keygen(key);
+
+// And these are Lazysodium's functions.
+// Let's initialise LazySodium
+LazySodium lazySodium = new LazySodium(Sodium.loadJava());
+
+// Now you can cast to an interface so that our
+// IDE picks up and intelligently loads up the correct methods. 
+SecretBox.Native secretBoxNative = (SecretBox.Native) lazySodium;
+SecretBox.Lazy secretBoxLazy = (SecretBox.Lazy) lazySodium;
+
+// The first one is Lazysodium's Native implementation which
+// is just like the above C function but with tiny enhancements
+// to make your life easier.
+secretBoxNative.cryptoSecretBoxKeygen(key);
+// Convert key to string and save to DB
+
+
+// This one is Lazysodium's Lazy implementation of the
+// above C function. 
+String key = secretBoxLazy.cryptoSecretBoxKeygen();
+```
+
+As you can see, the C code has been camel-cased and encapsulated in a class that's relevant to the operation. For example `crypto_secretbox*` functions are in a class called `SecretBox` and `crypto_generichash*` functions are in a class called `GenericHash`.
+
+
+## Initialising
 
 ### 1. Initialise Sodium
 The first step is to create a `sodium` object. The `sodium` object should only be initialised once as it loads the native Libsodium library.
@@ -62,6 +100,7 @@ String hash = pwHashLazy.cryptoPwHashStr(
     PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
 );
 ```
+
 
 ### Step 4: Raw functions (Optional)
 In one of the first steps above, you created a `sodium` object. You can actually use that object to call raw native C Libsodium functions.
