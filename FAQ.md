@@ -36,6 +36,9 @@ We wanted developers to have an effortless experience using cryptography. Every 
 ### Why create both Lazysodium for Java and Lazysodium for Android? Aren't they the same?
 Even though you can code in Java on Android, it does not mean that Android conforms to Java's semantics surrounding the build and packaging phases. For example, Java packages files as a `jar` and Android packages files as an `aar`. This is so that you can include `res` files in your Android projects. This is why we have both Lazysodium for Android and Lazysodium for Java even if the former is just a wrapper around the latter.
 
+### Where is `crypto_shorthash_siphashx24()`?
+This function was removed in version `1.0.3` as Android complained that it was not found in `libsodium.so`. It worked in Java so it was purely an Android specific error. See issue [15](https://github.com/terl/lazysodium-java/issues/15).
+
 ### Lazysodium contains a bug.
 We're sorry to hear this. It goes against our ethos to make you do some work, but if you could create an issue on the [issue tracker](https://github.com/terl/lazysodium-java/issues), that'd be perfect.
 
