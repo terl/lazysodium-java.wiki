@@ -1,5 +1,8 @@
-Welcome to Lazysodium's wiki. 
+Welcome to the Lazysodium wiki. This wiki aims to be the information hub for [Lazysodium for Java](https://github.com/terl/lazysodium-java) and [Lazysodium for Android](https://github.com/terl/lazysodium-android).
 
-Lazysodium is a near-complete Java implementation of Libsodium. We're here to make it easy to get started with Libsodium.
+The problem with cryptography is that it's hard. We're here to make it easier. Let's get started 🏃 
 
-Please use the contents pane to get started.
+### Contents
+
+* [[Usage|Usage]] - Learn how to use Lazysodium for Java and Lazysodium for Android.
+* [[Contributor's Guide|Contributor's-Guide]] - Want to contribute? Read more here.
