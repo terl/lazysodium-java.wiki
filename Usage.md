@@ -59,7 +59,7 @@ Sodium sodium = new SodiumJava("/absolute/path/to/libsodium");
 Sodium sodium = new SodiumAndroid("/absolute/path/to/directory/of/android/ABIS");
 ```
 
-The above code loads the *native* C Libsodium library from Lazysodium's `resources` folder. The above code also demonstrates that you can also provide a path to your own Libsodium file. This can be more preferable if you are running on a operating system or platform which may not be mainstream and so have compiled Libsodium yourself.
+The above code loads the *native* C Libsodium library from Lazysodium's `resources` folder. The above code also demonstrates that you can also provide a path to your own Libsodium file. This can be more preferable if you are running on a operating system or platform which may not be mainstream and so have compiled Libsodium yourself. If you need some hints on how to compile please see the [[building and compiling|Building-and-compiling]] section.
 
 For Linux, the native Libsodium library will be contained in a `libsodium.so` file. For Mac, it's called `libsodium.dylib`. For Windows, it's called `libsodium.dll`. For Android, it's `libsodium.so`, but it's NOT the same as the Linux `libsodium.so`, it's compiled differently.
 
@@ -82,11 +82,13 @@ LazySodium lazySodium = new LazySodium(sodium);
 
 // Now you can cast and use the enhanced native 
 // Libsodium functions
+byte[] pw = "A cool password".getBytes(StandardCharsets.UTF_8);
+byte[] outputHash = new byte[PwHash.STR_BYTES];
 PwHash.Native pwHash = (PwHash.Native) lazySodium;
 boolean success = pwHash.cryptoPwHashStr(
     outputHash,
-    PASSWORD_BYTES,
-    PASSWORD_BYTES_LEN,
+    pw,
+    pw.length,
     PwHash.PWHASH_ARGON2ID_OPSLIMIT_MIN,
     PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
 );
@@ -95,7 +97,7 @@ boolean success = pwHash.cryptoPwHashStr(
 // For example, this is equivalent to the above.
 PwHash.Lazy pwHashLazy = (PwHash.Lazy) lazySodium;
 String hash = pwHashLazy.cryptoPwHashStr(
-    PASSWORD_STR, 
+    "A cool password", 
     PwHash.PWHASH_ARGON2ID_OPSLIMIT_MIN,
     PwHash.PWHASH_ARGON2ID_MEMLIMIT_MIN
 );
@@ -131,8 +133,28 @@ It's just another way Lazysodium provides you to do different things with potent
 
 To view all the functions, please view the [`Sodium`](https://github.com/terl/lazysodium-java/blob/master/src/main/java/com/goterl/lazycode/lazysodium/Sodium.java) class.
 
-### 5. Afterword
-All the various interfaces you can cast to are located in the [`interfaces`](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazycode/lazysodium/interfaces) package. All the constants are also located in those interface.
+### 5. Constants
+All constants are also located in their relevant operational interfaces. 
+
+Let's say for example you were performing a key exchange. The first thing you do is generate a key. You opted to use this method `KeyExchange.cryptoBoxKeypair(byte[] publicKey, byte[] secretKey)`. But that leaves you wondering how many bytes to use for `publicKey` and `secretKey`. The `KeyExchange` interface has these byte sizes available for you:
+
+```java
+public interface KeyExchange {
+
+    int PUBLICKEYBYTES = 32;
+    int SECRETKEYBYTES = 32;
+    int SESSIONKEYBYTES = 32;
+    int SEEDBYTES = 32;
+    String PRIMITIVE = "x25519blake2b";
+
+    // ... rest of interface
+}
+```
+
+All constants kind of mirror Libsodium's constants. For example, `crypto_kx_PUBLICKEYBYTES` is available as `KeyExchange.PUBLICKEYBYTES`, or `crypto_shorthash_KEYBYTES` is available as `ShortHash.KEYBYTES`.
+
+## Afterword
+
 
 If you would like to contribute some code but you're not sure how, please view the [[contributor's guide|Contributor's-guide]].
 
