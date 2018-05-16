@@ -18,7 +18,7 @@ crypto_secretbox_keygen(key);
 
 // And these are Lazysodium's functions.
 // Let's initialise LazySodium
-LazySodium lazySodium = new LazySodium(Sodium.loadJava());
+LazySodium lazySodium = new LazySodium(new SodiumJava());
 
 // Now you can cast to an interface so that our
 // IDE picks up and intelligently loads up the correct methods. 
@@ -48,15 +48,15 @@ The first step is to create a `sodium` object. The `sodium` object should only b
 ```java
 // Place near the start of the program's execution.
 // Use the following if in a Java program
-Sodium sodium = Sodium.loadJava();
+Sodium sodium = new SodiumJava();
 
 // Use the following if in a Android program
-Sodium sodium = Sodium.loadAndroid();
+Sodium sodium = new SodiumAndroid();
 
 // Or you can supply a path. The exact semantics
 // are outlined in Sodium.java
-Sodium sodium = Sodium.loadJava("/absolute/path/to/libsodium");
-Sodium sodium = Sodium.loadAndroid("/absolute/path/to/directory/of/android/ABIS");
+Sodium sodium = new SodiumJava("/absolute/path/to/libsodium");
+Sodium sodium = new SodiumAndroid("/absolute/path/to/directory/of/android/ABIS");
 ```
 
 The above code loads the *native* C Libsodium library from Lazysodium's `resources` folder. The above code also demonstrates that you can also provide a path to your own Libsodium file. This can be more preferable if you are running on a operating system or platform which may not be mainstream and so have compiled Libsodium yourself.
@@ -106,10 +106,10 @@ String hash = pwHashLazy.cryptoPwHashStr(
 In one of the first steps above, you created a `sodium` object. You can actually use that object to call raw native C Libsodium functions.
 
 ```java
-Sodium sodium = Sodium.loadJava();
+Sodium sodium = new SodiumJava();
 
 // Or android...
-// Sodium sodium = Sodium.loadAndroid();
+// Sodium sodium = new SodiumAndroid();
 
 // Use a raw password hash
 int res = sodium.crypto_pwhash(outputHash,
@@ -135,8 +135,6 @@ To view all the functions, please view the [`Sodium`](https://github.com/terl/la
 All the various interfaces you can cast to are located in the [`interfaces`](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazycode/lazysodium/interfaces) package. All the constants are also located in those interface.
 
 If you would like to contribute some code but you're not sure how, please view the [[contributor's guide|Contributor's-guide]].
-
-
 
 
 ## Extra code samples
