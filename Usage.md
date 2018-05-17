@@ -1,9 +1,8 @@
-We are firm believers that cryptography should not be hard to use. As a matter of fact, we believe any tool/software/library/program should be simple and effortless. Lazysodium is a Java and Android Libsodium library that makes it easy for developers to get started with solid and secure cryptography.
 
 Before we begin, please ensure you have added Lazysodium as a dependency in your project. This is outlined in the [readme](https://github.com/terl/lazysodium-java#get-started).
 
 ## Read the docs
-**Remember, read the [Libsodium documentation](https://download.libsodium.org/doc/) to find out what each function outlined below does!** Before reading this documentation read up on the Libsodium documentation first. At the very least, read up on the functions and operations you are interested in.
+**Remember, read the [Libsodium documentation](https://download.libsodium.org/doc/) to find out what each function outlined below does!**
 
 ### Have you read the docs yet?
 
