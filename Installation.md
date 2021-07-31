@@ -8,8 +8,8 @@ Lazysodium for Java requires:
 
 Substitute `VERSION_NUMBER` with the latest version available on [this page](https://search.maven.org/search?q=a:lazysodium-java). Substitute `LATEST_JNA_VERSION` for the [latest JNA](https://mvnrepository.com/artifact/net.java.dev.jna/jna) version.
 
-{% tabs %}
-{% tab title="Gradle" %}
+##### Gradle
+
 ```groovy
 // Top level build file
 repositories {
@@ -23,9 +23,9 @@ dependencies {
     implementation "net.java.dev.jna:jna:JNA_NUMBER"
 }
 ```
-{% endtab %}
 
-{% tab title="Maven" %}
+##### Maven
+
 ```markup
 <--! Now add the dependencies !-->
 <dependency>
@@ -40,12 +40,12 @@ dependencies {
   <version>LATEST_JNA_VERSION</version>
 </dependency>
 ```
-{% endtab %}
 
-{% tab title="JARs" %}
+
+##### JARs
+
 If you're wanting a JAR instead then grab it from the Download button on the right hand side of the [Maven Sonatype search page](https://search.maven.org/search?q=a:lazysodium-java). Then verify it using our GPG key which can be found on our [FAQ](../extras/faq.md#how-do-i-verify-a-file-through-gpg) page. You will also need the Java JNA jar file \(link above\).
-{% endtab %}
-{% endtabs %}
+
 
 ## Android
 
@@ -57,8 +57,8 @@ Lazysodium for Android requires:
 
 Substitute `VERSION_NUMBER` with the latest version available on [this page](https://search.maven.org/search?q=a:lazysodium-android). Substitute `LATEST_JNA_VERSION` for the [latest JNA](https://mvnrepository.com/artifact/net.java.dev.jna/jna) version, keep the `@aar` ending.
 
-{% tabs %}
-{% tab title="Gradle" %}
+##### Gradle
+
 ```groovy
 // Top level build file
 repositories {
@@ -72,12 +72,12 @@ dependencies {
     implementation "net.java.dev.jna:jna:JNA_NUMBER@aar"
 }
 ```
-{% endtab %}
 
-{% tab title="AARs" %}
+
+##### AARs
+
 If you're wanting to just add the AAR then grab it from the Download button on the right hand side of the [Maven Sonatype search page](https://search.maven.org/search?q=a:lazysodium-android). Then optionally verify it using our GPG key which can be found on our [FAQ](../extras/faq.md#how-do-i-verify-a-file-through-gpg) page. You will also need to grab the AAR JNA file \(link above\).
-{% endtab %}
-{% endtabs %}
+
 
 ### Proguard
 
