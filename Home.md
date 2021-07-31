@@ -1,1 +1,0 @@
-All the docs can now be found at the [official Lazysodium documentation site](https://docs.lazycode.co/lazysodium/home).
