@@ -93,3 +93,25 @@ If you are using Proguard then it is advisable to use the following rules for JN
 
 If you want to verify an AAR or a JAR or any file, then [this question in the FAQ](../extras/faq.md#how-do-i-verify-a-file-through-gpg) on GPG usage will help.
 
+
+## Start using Lazysodium
+
+You can now use the library. **Please note** that this library follows the official [libsodium docs](https://download.libsodium.org/doc/) closely. You need to use those docs to help you find the functions you need.
+
+```java
+// Let's initialise LazySodium
+LazySodiumJava lazySodium = new LazySodiumJava(new SodiumJava()); // Or new LazySodiumAndroid
+
+// Here's an example of hashing a password.
+// Casting the lazySodium object is optional, 
+// but it's wise to do so as it prevents accidents.
+PwHash.Lazy pwHashLazy = (PwHash.Lazy) lazySodium;
+String hash = pwHashLazy.cryptoPwHashStr("a cool password", PwHash.OPSLIMIT_MIN, PwHash.MEMLIMIT_MIN);
+```
+
+You can use the `Native` or `Lazy` interfaces to encrypt at a lower or a higher level. It's all very simple.
+
+**Important:** If possible, please stick to using either the Native *or* the Lazy interface. The reason for this is that the Lazy interface normally converts everything to hexadecimal whereas the Native interface assumes everything is non-hexadecimal. If you don't know what you're doing, you could end up making mistakes.
+
+
+
