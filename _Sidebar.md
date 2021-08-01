@@ -4,8 +4,8 @@
 - [[Supported platforms|supported-platforms]]
 
 #### Usage
-- [[Getting started|getting-started]]
 - [[Installation|installation]]
+- [[Getting started|getting-started]]
 - [[Upgrading|upgrading]]
 
 #### More
