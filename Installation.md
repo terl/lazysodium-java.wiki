@@ -79,7 +79,7 @@ dependencies {
 If you're wanting to just add the AAR then grab it from the Download button on the right hand side of the [Maven Sonatype search page](https://search.maven.org/search?q=a:lazysodium-android). Then optionally verify it using our GPG key which can be found on our [[FAQ|faq]] page. You will also need to grab the AAR JNA file \(link above\).
 
 
-### Proguard
+##### Proguard
 
 If you are using Proguard then it is advisable to use the following rules for JNA. This is taken from the [JNA's wiki page](https://github.com/java-native-access/jna/blob/master/www/FrequentlyAskedQuestions.md#jna-on-android).
 
@@ -89,29 +89,11 @@ If you are using Proguard then it is advisable to use the following rules for JN
 -keepclassmembers class * extends com.sun.jna.* { public *; }
 ```
 
+## Start using Lazysodium
+
+You can now use the library. Please view this page: [[Getting started|getting-started]].
+
+
 ## Verification using GPG
 
 If you want to verify an AAR or a JAR or any file, then [this question in the FAQ](../extras/faq.md#how-do-i-verify-a-file-through-gpg) on GPG usage will help.
-
-
-## Start using Lazysodium
-
-You can now use the library. **Please note** that this library follows the official [libsodium docs](https://download.libsodium.org/doc/) closely. You need to use those docs to help you find the functions you need.
-
-```java
-// Let's initialise LazySodium
-LazySodiumJava lazySodium = new LazySodiumJava(new SodiumJava()); // Or new LazySodiumAndroid
-
-// Here's an example of hashing a password.
-// Casting the lazySodium object is optional, 
-// but it's wise to do so as it prevents accidents.
-PwHash.Lazy pwHashLazy = (PwHash.Lazy) lazySodium;
-String hash = pwHashLazy.cryptoPwHashStr("a cool password", PwHash.OPSLIMIT_MIN, PwHash.MEMLIMIT_MIN);
-```
-
-You can use the `Native` or `Lazy` interfaces to encrypt at a lower or a higher level. It's all very simple.
-
-**Important:** If possible, please stick to using either the Native *or* the Lazy interface. The reason for this is that the Lazy interface normally converts everything to hexadecimal whereas the Native interface assumes everything is non-hexadecimal. If you don't know what you're doing, you could end up making mistakes.
-
-
-
