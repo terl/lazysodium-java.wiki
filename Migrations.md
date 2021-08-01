@@ -2,8 +2,8 @@
 
 If you're on Lazysodium version 4 or below and you want to upgrade to version 5, then there are a few things that have been added which you need to note. 
 
-* The first thing to note is that Lazysodium is no longer on jCenter/Bintray and you need to use mavenCentral instead. Up-to-date instructions on how to switch to mavenCentral can be found on the [Installation](installation.md) page.
-* Another thing to note is that the package ID has been changed from **com.goterl.lazycode** __to **com.goterl**. This should be a simple find and replace change inside Gradle and your code files.
+* The first thing to note is that Lazysodium is no longer on jCenter/Bintray and you need to use mavenCentral instead. Up-to-date instructions on how to switch to mavenCentral can be found on the [[Installation|installation]] page.
+* Another thing to note is that the package ID has been changed from **com.goterl.lazycode** to **com.goterl**. This should be a simple find and replace change inside Gradle and your code files.
 
 ## To 3.x.x
 
