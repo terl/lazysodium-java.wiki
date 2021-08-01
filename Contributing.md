@@ -53,7 +53,7 @@ public native int crypto_generichash(
 );
 ```
 
-The reason why JNA is so cool is that it maps those C types for you. For example, `unsigned char *out` and `size_t outlen` maps to `byte[] out` and `int outLen`, respectively. There are so many examples already in [`Sodium.java`](https://github.com/terl/lazysodium-java/blob/master/src/main/java/com/goterl/lazycode/lazysodium/Sodium.java) that it would be pointless writing more examples here, so just look in that class for more inspiration.
+The reason why JNA is so cool is that it maps those C types for you. For example, `unsigned char *out` and `size_t outlen` maps to `byte[] out` and `int outLen`, respectively. There are so many examples already in [`Sodium.java`](https://github.com/terl/lazysodium-java/blob/master/src/main/java/com/goterl/lazysodium/Sodium.java) that it would be pointless writing more examples here, so just look in that class for more inspiration.
 
 You may run across some `state` parameters in those native functions. These convert to simple classes in Java. For example the  `crypto_generichash_init` function asks for a state:
 
