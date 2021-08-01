@@ -2,7 +2,7 @@
 
 We get it. You've tried a million other cryptography libraries and you're tired of performing mental gymnastics just to get something, anything working. We've done the work for you. We've compiled and wrapped the native libraries inside this project so you don't have to. We've designed our library in such a way that just makes cryptography infinitely easier to work with and deploy in a matter of minutes.
 
-Under the hood, we're using Libsodium, an excellent audited cryptography library that just works. We've implemented all the [features](../about-1/features.md) of Libsodium in Lazysodium. To find out more about why we created Lazysodium visit the [about](../about-1/about.md) page.
+Under the hood, we're using Libsodium, an excellent audited cryptography library that just works. We've implemented all the [[features|features]] of Libsodium in Lazysodium. To find out more about why we created Lazysodium visit the [[about|about]] page.
 
 ## Why is this project called Lazysodium?
 
@@ -14,11 +14,11 @@ Even though you can code in Java on Android, it does not mean that Android confo
 
 ## Why are some functions unavailable on Android?
 
-The reason why some functions are not included in Android, is because we have compiled Libsodium against "minimal mode" which means that more demanding functions won't run on low powered hardware. If you really want to use those functions recompile Libsodium in "full mode" and then [self provision it](self-provisioning-libsodium.md).
+The reason why some functions are not included in Android, is because we have compiled Libsodium against "minimal mode" which means that more demanding functions won't run on low powered hardware. If you really want to use those functions recompile Libsodium in "full mode" and then [[self provision it|Providing-your-own-Libsodium]].
 
 ## What platforms does Lazysodium support?
 
-Please see [this page](../about-1/supported-platforms.md) for more information.
+Please see [[this page|supported-platforms]] for more information.
 
 ## Does Lazysodium have example apps?
 
@@ -26,11 +26,11 @@ Yes! Please download it from the [Google Play Store](https://play.google.com/sto
 
 ## Lazysodium contains a bug
 
-We're sorry to hear this. It goes against our ethos to make you do some work, but if you could create an issue on the issue tracker [https://github.com/terl/lazysodium-java/issues](https://github.com/terl/lazysodium-java/issues%29\), that'd be perfect.
+We're sorry to hear this. It goes against our ethos to make you do some work, but if you could create an issue on our issue tracker [https://github.com/terl/lazysodium-java/issues](https://github.com/terl/lazysodium-java/issues), that'd be perfect.
 
 ## Every time I use Lazysodium I get an error like java.lang.UnsatisfiedLinkError: Unable to load library. What is this?
 
-This can occur for a number of reasons. Most commonly the error occurs when we try to load `libsodium.so / libsodium.dll / libsodium.dylib` - Lazysodium can't find it. Or, the error may occur for a totally different reason: The native Libsodium library \(i.e. the `libsodium.so / libsodium.dll / libsodium.dylib` files\) requests access to C functions which your OS does not have and so it results in a UnsatsifiedLinkError. Confusing, huh? There's more info in [this](https://github.com/terl/lazysodium-java/issues/34) issue. 
+This can occur for a number of reasons. Most commonly the error occurs when we try to load `libsodium.so / libsodium.dll / libsodium.dylib` - Lazysodium can't find it. Or, the error may occur for a totally different reason: The native Libsodium library \(i.e. the `libsodium.so / libsodium.dll / libsodium.dylib` files\) requests access to C functions which your OS does not have and so it results in a UnsatsifiedLinkError. Confusing right? There's more info in [this](https://github.com/terl/lazysodium-java/issues/34) issue. 
 
 ## I get the `Failed resolution of: Lcom/sun/jna/Native` error, how do I resolve it?
 
