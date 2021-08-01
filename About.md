@@ -52,15 +52,15 @@ Currently Lazysodium only supports [Android](https://github.com/terl/lazysodium-
 
 ## Features
 
-Please view the [Features](features.md) page for more details.
+Please view the [[features|features]] page for more details.
 
 ## Questions
 
-Please view the [FAQ](../extras/faq.md) page for more info.
+Please view the [[FAQ|faq]] page for more info.
 
 ## Our GPG Key
 
-See [this](../extras/faq.md#how-do-i-verify-a-file-through-gpg) question in the FAQ.
+See [[this|faq#how-do-i-verify-a-file-through-gpg]] question in the FAQ.
 
 
 
