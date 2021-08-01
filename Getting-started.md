@@ -45,7 +45,7 @@ Moreover, Libsodium's documentation changes from time-to-time so it would make m
 
 ### Function list
 
-[Here](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazycode/lazysodium/interfaces) are all the functions you can use.
+[Here](https://github.com/terl/lazysodium-java/tree/master/src/main/java/com/goterl/lazysodium/interfaces) are all the functions you can use.
 
 ## Part 2: Usage
 
@@ -69,7 +69,7 @@ SodiumAndroid sodium = new SodiumAndroid("/absolute/path/to/directory/of/android
 
 The first 1 to 6 lines demonstrates auto-loading of the prepackaged _native_ C Libsodium library from Lazysodium's `resources` folder \(if you're on Java, that is\). In lines 7 to 11 the code demonstrates that you can provide a path to your own Libsodium file. This is the preferred choice if you are running on a operating system or platform which may not be mainstream and so have compiled Libsodium yourself. Or if you simply don't trust us.
 
-**Note:** If you need some hints on how to self-provide your own Libsodium native library please see the [self-provisioning page](../extras/self-provisioning-libsodium.md).
+**Note:** If you need some hints on how to self-provide your own Libsodium native library please see the [[self-provisioning page|Providing-your-own-Libsodium]].
 
 For Linux, the native Libsodium library will be contained in a `libsodium.so` file. For Mac, it's called `libsodium.dylib`. For Windows, it's called `libsodium.dll`. For Android, it's `libsodium.so`, but it's **NOT** the same as the Linux `libsodium.so`, it's compiled differently.
 
@@ -139,7 +139,7 @@ if (res == 0) {
 }
 ```
 
-It's just another way Lazysodium provides you to do different things with potentially the same outcomes 😄. To view every `Native` function, please browse the [`Sodium`](https://github.com/terl/lazysodium-java/blob/master/src/main/java/com/goterl/lazycode/lazysodium/Sodium.java) class.
+It's just another way Lazysodium provides you to do different things with potentially the same outcomes 😄. To view every `Native` function, please browse the [`Sodium`](https://github.com/terl/lazysodium-java/blob/master/src/main/java/com/goterl/lazysodium/Sodium.java) class.
 
 #### 5. Constants
 
