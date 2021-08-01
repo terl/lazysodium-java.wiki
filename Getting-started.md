@@ -267,19 +267,10 @@ ls.bytes(String s);
 ls.sodiumBin2Hex(byte[] bs);
 ```
 
-## Extra code samples
+## Code samples
 
-### Lazysodium Examples
-
-The [Lazysodium Examples](https://github.com/terl/lazysodium-examples) project should provide you with a lot of sample code that will surely help you out. Look inside the appropriate folders for your use-case to view the readme's on how to run the example code.
-
-### Tests
+The Android and Java library should have a [sample-app directory](https://github.com/terl/lazysodium-java/tree/master/sample-app) which contain many code samples
 
 You can also review our [test classes](https://github.com/terl/lazysodium-java/tree/master/src/test/java) for more code samples.
 
-### Lazysodium: The Android App
-
-There is also a Lazysodium [open-source app](https://github.com/terl/lazysodium-examples/tree/master/android) available on [Google Play](https://play.google.com/store/apps/details?id=com.goterl.lazycode.lazysodium.example) that allows you to see some operations:
-
-[![Download Lazysodium](../.gitbook/assets/google-play-badge.png)](https://play.google.com/store/apps/details?id=com.goterl.lazycode.lazysodium.example)
 
