@@ -7,7 +7,7 @@
 * [x] Ability to **use commercially** under the terms of the [MPLv2](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
 * [x] Great collaborative documentation.
 * [x] Reactive and fast release cadence.
-* [x] [[Bring your own Libsodium|Providing-your-own-Libsodium) native libraries.
+* [x] [[Bring your own Libsodium|Providing-your-own-Libsodium]] native libraries.
 * [x] [Lazysodium for Android](https://github.com/terl/lazysodium-android) and [Lazysodium for Java](https://github.com/terl/lazysodium-java) both benefit from the same codebase.
 * [x] They both have been designed with JNA [Direct Mapping](https://github.com/java-native-access/jna/blob/master/www/DirectMapping.md) for extra speed.
 * [x] Architected in a **composite oriented** fashion to allow developers to narrow what operation they want to use at any time - less opportunity for bugs.
