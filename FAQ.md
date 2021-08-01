@@ -34,27 +34,7 @@ This can occur for a number of reasons. Most commonly the error occurs when we t
 
 ## I get the `Failed resolution of: Lcom/sun/jna/Native` error, how do I resolve it?
 
-This error occurs if you don't include JNA as a dependency in your project. Please add the following line in your project:
-
-{% tabs %}
-{% tab title="Android" %}
-```groovy
-dependencies {
-    implementation 'net.java.dev.jna:jna:LATEST_VERSION@aar' // Add this line
-}
-```
-{% endtab %}
-
-{% tab title="Java" %}
-```groovy
-dependencies {
-    implementation 'net.java.dev.jna:jna:LATEST_VERSION' // Add this line
-}
-```
-{% endtab %}
-{% endtabs %}
-
-Where `LATEST_VERSION` is the latest version of [JNA](https://mvnrepository.com/artifact/net.java.dev.jna/jna).
+This error occurs if you don't include JNA as a dependency in your project.
 
 ## How do I verify a file through GPG?
 
