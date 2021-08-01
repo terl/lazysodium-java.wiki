@@ -53,7 +53,7 @@ $ ./dist-build/android-armv7-a.sh
 
 ## Libsodium native library location
 
-After [compiling](self-provisioning-libsodium.md) Libsodium you have to make sure that the resulting files `libsodium.so/libsodium.dylib/libsodium.dll` \(i.e the native libraries\) are accessible by your Java or Android program. There are mainly 3 methods that you can use to make your freshly compiled native Libsodium files accessible:
+After compiling Libsodium you have to make sure that the resulting files `libsodium.so/libsodium.dylib/libsodium.dll` \(i.e the native libraries\) are accessible by your Java or Android program. There are mainly 3 methods that you can use to make your freshly compiled native Libsodium files accessible:
 
 1.  On program start-up, copy them to a temporary location, then load them. This is actually the method used in Lazysodium for Java when calling `new SodiumJava()`.
 2. Set `java.library.path`. This is a well recognised environment variable in Java programs suitable for pointing to the location of your native files. This environment variable may not be available on Android.
