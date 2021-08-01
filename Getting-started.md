@@ -1,4 +1,4 @@
-Before we begin, please ensure you have added Lazysodium as a dependency in your project. This is outlined in [the Installation page](installation.md). We know it's a pain to read the docs \(and the length of this page may put some of you off\), but once you've read these sections, you'd be able to use super-safe and super-secure crypto easily.
+Before we begin, please ensure you have added Lazysodium as a dependency in your project. This is outlined in [[the Installation page|installation.md]]. We know it's a pain to read the docs \(and the length of this page may put some of you off\), but once you've read these sections, you'd be able to use super-safe and super-secure crypto easily.
 
 ## Part 1: Getting started
 
