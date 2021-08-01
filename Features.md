@@ -21,7 +21,7 @@ A checkmark in the `Native` column means that the particular operation has C nat
 
 | **Operation** | **Native** | **Lazy** | **Tests** |
 | :--- | :--- | :--- | :--- |
-| Auth - `crypto_auth*`  functions $$^3$$ | ✔ | ✔ | ✔ |
+| Auth - `crypto_auth*`  functions  | ✔ | ✔ | ✔ |
 | AEAD -`crypto_aead*` functions | ✔ | ✔ | ✔ |
 | Box - `crypto_box*` functions | ✔ | ✔ | ✔ |
 | [Diffie-Hellman](https://download.libsodium.org/doc/advanced/scalar_multiplication.html) - `crypto_scalarmult*` functions | ✔ | ✔ | ✔ |
@@ -33,13 +33,13 @@ A checkmark in the `Native` column means that the particular operation has C nat
 | Padding - several padding functions | ✔ | ✔ | ✔ |
 | PwHash - `crypto_pwhash*`functions | ✔ | ✔ | ✔ |
 | Random - several randomisation functions | ✔ | ✔ | ✔ |
-| Scrypt - `crypto_pwhash_scrypt*` functions $$^2$$  | ✔ | ✔ | ✔ |
+| Scrypt - `crypto_pwhash_scrypt*` functions<sup>2</sup>  | ✔ | ✔ | ✔ |
 | SecretBox - `crypto_secretbox*` functions | ✔ | ✔ | ✔ |
 | SecretStream - `crypto_secretstream*` functions | ✔ | ✔ | ✔ |
 | SHA256/SHA512 - `crypto_hash*` functions | ✔ | ✔ | ✔ |
 | ShortHash - `crypto_shorthash*` functions | ✔ | ✔ | ✔ |
 | Sign - `crypto_sign*` functions | ✔ | ✔ | ✔ |
-| [Stream Ciphers](https://download.libsodium.org/doc/advanced/stream_ciphers.html) $$^1$$ - `crypto_stream*` functions | ✔ | ✔ | ✔ |
+| [Stream Ciphers](https://download.libsodium.org/doc/advanced/stream_ciphers.html)<sup>1</sup>  - `crypto_stream*` functions | ✔ | ✔ | ✔ |
 | SecureMemory - `sodium_m` functions | ✘ | ✔ | ✔ |
 
 ### Footnotes
