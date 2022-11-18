@@ -8,7 +8,7 @@ Learn more about Lazysodium and its goals.
 
 The features of Lazysodium and the operations it currently supports.
 
-### [Get started](usage/getting-started.md)
+### [Get started](getting-started.md)
 
 View how to get started quickly.
 
