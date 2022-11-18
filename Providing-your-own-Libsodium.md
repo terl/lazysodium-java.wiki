@@ -18,6 +18,7 @@ $ ./configure
 $ cd build
 $ ./msys2-win64
 ```
+Or you can use Zig to cross compile this: https://libsodium.gitbook.io/doc/installation#compiling-with-zig
 
 ### Linux
 
@@ -31,7 +32,11 @@ $ sudo make install
 
 Then it should appear somewhere installed under the directory `/usr/`.
 
+Or you can use Zig to cross compile this: https://libsodium.gitbook.io/doc/installation#compiling-with-zig
+
 ### Mac
+
+#### Intel processors
 
 Get the latest [stable release](https://download.libsodium.org/libsodium/releases/). You can cross compile for Mac on Linux by running `./dist-build/osx.sh`. Or if you have a Mac and have [Homebrew](https://brew.sh/) then just run:
 
@@ -39,7 +44,11 @@ Get the latest [stable release](https://download.libsodium.org/libsodium/release
 $ brew install libsodium
 ```
 
-And take note of where it installs `libsodium.dylib`.
+In the installation output, take note of where it installs `libsodium.dylib`.
+
+#### Arm processor
+You can use Zig to cross compile this: https://libsodium.gitbook.io/doc/installation#compiling-with-zig
+
 
 ### Android
 
