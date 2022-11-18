@@ -2,7 +2,7 @@
 
 * [x] **Kotlin** compatible.
 * [x] **Fat-jar** compatible; can be used in applications such as SpringBoot.
-* [x] Up-to-date with the awesome Libsodium library (version `1.0.18`, 25th July 2021).
+* [x] Up-to-date with the awesome Libsodium library (version `1.0.18`, 17th Nov 2022).
 * [x] **Bundled and compiled** native libraries so you don't have to.
 * [x] Ability to **use commercially** under the terms of the [MPLv2](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
 * [x] Great collaborative documentation.
